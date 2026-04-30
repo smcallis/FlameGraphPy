@@ -4,7 +4,7 @@
 #
 # See test.sh, which checks these resulting files.
 #
-# Currently only tests stackcollapse-perf.pl.
+# Currently only tests stackcollapse-perf.py.
 
 set -v -x
 
@@ -16,6 +16,6 @@ for opt in pid tid kernel jit all addrs; do
     echo testing $testfile : $opt
     outfile=${testfile#*/}
     outfile=test/results/${outfile%.txt}"-collapsed-${opt}.txt"
-    ./stackcollapse-perf.pl --"${opt}" "${testfile}" 2> /dev/null > $outfile
+    python3 ./stackcollapse-perf.py --"${opt}" "${testfile}" 2> /dev/null > $outfile
   done
 done

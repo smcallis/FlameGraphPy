@@ -6,7 +6,7 @@
 # See record-test.sh, which refreshes these files after intended software
 # changes.
 #
-# Currently only tests stackcollapse-perf.pl.
+# Currently only tests stackcollapse-perf.py.
 
 set -euo pipefail
 set -x
@@ -20,7 +20,7 @@ for opt in pid tid kernel jit all addrs; do
     echo testing $testfile : $opt
     outfile=${testfile#*/}
     outfile=test/results/${outfile%.txt}"-collapsed-${opt}.txt"
-    perl ./stackcollapse-perf.pl --"${opt}" "${testfile}" 2> /dev/null | diff -u - "${outfile}"
-    perl ./flamegraph.pl "${outfile}" > /dev/null
+    python3 ./stackcollapse-perf.py --"${opt}" "${testfile}" 2> /dev/null | diff -u - "${outfile}"
+    python3 ./flamegraph.py "${outfile}" > /dev/null
   done
 done
