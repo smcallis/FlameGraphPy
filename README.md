@@ -22,7 +22,7 @@ Flame graphs can be created in three steps:
 
 1. Capture stacks
 2. Fold stacks
-3. flamegraph.pl
+3. flamegraph.py
 
 1\. Capture stacks
 =================
@@ -70,27 +70,27 @@ Switch `ustack()` for `jstack()` if the application has a ustack helper to inclu
 ==============
 Use the stackcollapse programs to fold stack samples into single lines.  The programs provided are:
 
-- `stackcollapse.pl`: for DTrace stacks
-- `stackcollapse-perf.pl`: for Linux perf_events "perf script" output
-- `stackcollapse-pmc.pl`: for FreeBSD pmcstat -G stacks
-- `stackcollapse-stap.pl`: for SystemTap stacks
-- `stackcollapse-instruments.pl`: for XCode Instruments
-- `stackcollapse-vtune.pl`: for Intel VTune profiles
-- `stackcollapse-ljp.awk`: for Lightweight Java Profiler
-- `stackcollapse-jstack.pl`: for Java jstack(1) output
-- `stackcollapse-gdb.pl`: for gdb(1) stacks
-- `stackcollapse-go.pl`: for Golang pprof stacks
-- `stackcollapse-vsprof.pl`: for Microsoft Visual Studio profiles
-- `stackcollapse-wcp.pl`: for wallClockProfiler output
+- `stackcollapse.py`: for DTrace stacks
+- `stackcollapse-perf.py`: for Linux perf_events "perf script" output
+- `stackcollapse-pmc.py`: for FreeBSD pmcstat -G stacks
+- `stackcollapse-stap.py`: for SystemTap stacks
+- `stackcollapse-instruments.py`: for XCode Instruments
+- `stackcollapse-vtune.py`: for Intel VTune profiles
+- `stackcollapse-ljp.py`: for Lightweight Java Profiler
+- `stackcollapse-jstack.py`: for Java jstack(1) output
+- `stackcollapse-gdb.py`: for gdb(1) stacks
+- `stackcollapse-go.py`: for Golang pprof stacks
+- `stackcollapse-vsprof.py`: for Microsoft Visual Studio profiles
+- `stackcollapse-wcp.py`: for wallClockProfiler output
 
 Usage example:
 
 ```
 For perf_events:
-$ ./stackcollapse-perf.pl out.perf > out.folded
+$ ./stackcollapse-perf.py out.perf > out.folded
 
 For DTrace:
-$ ./stackcollapse.pl out.kern_stacks > out.kern_folded
+$ ./stackcollapse.py out.kern_stacks > out.kern_folded
 ```
 
 The output looks like this:
@@ -107,18 +107,18 @@ unix`_sys_sysenter_post_swapgs;genunix`close;genunix`closeandsetf;genunix`closef
 [...]
 ```
 
-3\. flamegraph.pl
+3\. flamegraph.py
 ================
-Use flamegraph.pl to render a SVG.
+Use flamegraph.py to render a SVG.
 
 ```
-$ ./flamegraph.pl out.kern_folded > kernel.svg
+$ ./flamegraph.py out.kern_folded > kernel.svg
 ```
 
-An advantage of having the folded input file (and why this is separate to flamegraph.pl) is that you can use grep for functions of interest. Eg:
+An advantage of having the folded input file (and why this is separate to flamegraph.py) is that you can use grep for functions of interest. Eg:
 
 ```
-$ grep cpuid out.kern_folded | ./flamegraph.pl > cpuid.svg
+$ grep cpuid out.kern_folded | ./flamegraph.py > cpuid.svg
 ```
 
 Provided Examples
@@ -133,12 +133,12 @@ An example output from Linux "perf script" is included, gzip'd, as example-perf-
 You can create this using:
 
 ```
-$ gunzip -c example-perf-stacks.txt.gz | ./stackcollapse-perf.pl --all | ./flamegraph.pl --color=java --hash > example-perf.svg
+$ gunzip -c example-perf-stacks.txt.gz | ./stackcollapse-perf.py --all | ./flamegraph.py --color=java --hash > example-perf.svg
 ```
 
 This shows my typical workflow: I'll gzip profiles on the target, then copy them to my laptop for analysis. Since I have hundreds of profiles, I leave them gzip'd!
 
-Since this profile included Java, I used the flamegraph.pl --color=java palette. I've also used stackcollapse-perf.pl --all, which includes all annotations that help flamegraph.pl use separate colors for kernel and user level code. The resulting flame graph uses: green == Java, yellow == C++, red == user-mode native, orange == kernel.
+Since this profile included Java, I used the flamegraph.py --color=java palette. I've also used stackcollapse-perf.py --all, which includes all annotations that help flamegraph.py use separate colors for kernel and user level code. The resulting flame graph uses: green == Java, yellow == C++, red == user-mode native, orange == kernel.
 
 This profile was from an analysis of vert.x performance. The benchmark client, wrk, is also visible in the flame graph.
 
@@ -151,7 +151,7 @@ An example output from DTrace is also included, example-dtrace-stacks.txt, and t
 You can generate this using:
 
 ```
-$ ./stackcollapse.pl example-stacks.txt | ./flamegraph.pl > example.svg
+$ ./stackcollapse.py example-stacks.txt | ./flamegraph.py > example.svg
 ```
 
 This was from a particular performance investigation: the Flame Graph identified that CPU time was spent in the lofs module, and quantified that time.
@@ -161,7 +161,7 @@ Options
 =======
 See the USAGE message (--help) for options:
 
-USAGE: ./flamegraph.pl [options] infile > outfile.svg
+USAGE: ./flamegraph.py [options] infile > outfile.svg
 
 	--title TEXT     # change title text
 	--subtitle TEXT  # second level title (optional)
@@ -174,7 +174,7 @@ USAGE: ./flamegraph.pl [options] infile > outfile.svg
 	--countname TEXT # count type label (default "samples")
 	--nametype TEXT  # name type label (default "Function:")
 	--colors PALETTE # set color palette. choices are: hot (default), mem,
-	                 # io, wakeup, chain, java, js, perl, red, green, blue,
+	                 # io, wakeup, chain, java, js, python, red, green, blue,
 	                 # aqua, yellow, purple, orange
 	--bgcolors COLOR # set background colors. gradient choices are yellow
 	                 # (default), blue, green, grey; flat colors use "#rrggbb"
@@ -188,7 +188,7 @@ USAGE: ./flamegraph.pl [options] infile > outfile.svg
 	--help           # this message
 
 	eg,
-	./flamegraph.pl --title="Flame Graph: malloc()" trace.txt > graph.svg
+	./flamegraph.py --title="Flame Graph: malloc()" trace.txt > graph.svg
 
 As suggested in the example, flame graphs can process traces of any event,
 such as malloc()s, provided stack traces are gathered.
@@ -212,10 +212,10 @@ Say we have 2 captures, one with a problem, and one when it was working
 (whatever "it" is):
 
 ```
-cat working.folded | ./flamegraph.pl --cp > working.svg
+cat working.folded | ./flamegraph.py --cp > working.svg
 # this generates a palette.map, as per the normal random generated look.
 
-cat broken.folded | ./flamegraph.pl --cp --colors mem > broken.svg
+cat broken.folded | ./flamegraph.py --cp --colors mem > broken.svg
 # this svg will use the same palette.map for the same events, but a very
 # different colorscheme for any new events.
 ```

@@ -14,9 +14,9 @@
 #
 # perf record -F 99 -a -g -- sleep 30; jmaps
 # perf script > out.stacks
-# ./stackcollapse-perf.pl out.stacks | ./flamegraph.pl --color=java --hash > out.stacks.svg
+# ./stackcollapse-perf.py out.stacks | ./flamegraph.py --color=java --hash > out.stacks.svg
 #
-# The stackcollapse-perf.pl and flamegraph.pl programs come from:
+# The stackcollapse-perf.py and flamegraph.py programs come from:
 # https://github.com/brendangregg/FlameGraph
 #
 # REQUIREMENTS:
